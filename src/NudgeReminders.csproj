@@ -1,0 +1,41 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <UseWPF>true</UseWPF>
+    <UseWindowsForms>true</UseWindowsForms>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <RootNamespace>Reminders</RootNamespace>
+    <AssemblyName>NudgeReminders</AssemblyName>
+    <ApplicationIcon>Assets\app.ico</ApplicationIcon>
+    <Version>1.0.0</Version>
+    <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
+    <!-- English only: leave out the runtime's translated resource folders -->
+    <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
+    <!-- One exe with .NET included: nothing to install on the user's PC -->
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <SelfContained>true</SelfContained>
+    <PublishSingleFile>true</PublishSingleFile>
+    <IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
+    <EnableCompressionInSingleFile>true</EnableCompressionInSingleFile>
+    <DebugType Condition="'$(Configuration)' == 'Release'">none</DebugType>
+    <Product>Nudge Reminders</Product>
+    <AssemblyTitle>Nudge Reminders</AssemblyTitle>
+    <Company>KaraduzNET</Company>
+    <Copyright>Copyright (C) 2026 KaraduzNET. GPL-3.0.</Copyright>
+    <Description>Nudge Reminders: reminders and to-dos for Windows</Description>
+    <!-- WPF Fluent theme (ThemeMode) is marked experimental -->
+    <NoWarn>$(NoWarn);WPF0001</NoWarn>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Resource Include="Assets\app.ico" />
+    <Resource Include="Assets\app.png" />
+    <Resource Include="Assets\Fonts\*.ttf" />
+    <Resource Include="Assets\Sounds\*.wav" />
+  </ItemGroup>
+
+</Project>

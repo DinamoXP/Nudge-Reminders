@@ -1,0 +1,84 @@
+<Window x:Class="Reminders.PreferencesWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Settings" Width="480" SizeToContent="Height" ResizeMode="NoResize"
+        Style="{StaticResource DialogWindow}"
+        WindowStartupLocation="CenterOwner" ShowInTaskbar="False">
+    <StackPanel Margin="28,22,28,24">
+        <TextBlock Text="Settings" Style="{StaticResource DialogTitle}" Margin="0,0,0,18" />
+
+        <Border Style="{StaticResource Panel}" Margin="0,0,0,12">
+            <StackPanel>
+                <TextBlock Text="APPEARANCE" Style="{StaticResource SectionLabel}" Margin="0,0,0,10" />
+                <Grid>
+                    <TextBlock Text="Theme" VerticalAlignment="Center" />
+                    <ComboBox x:Name="ThemeBox" Width="200" HorizontalAlignment="Right" AutomationProperties.Name="Theme">
+                        <ComboBoxItem Content="Use Windows setting" Tag="System" />
+                        <ComboBoxItem Content="Light" Tag="Light" />
+                        <ComboBoxItem Content="Dark" Tag="Dark" />
+                    </ComboBox>
+                </Grid>
+                <CheckBox x:Name="SundayBox" Content="Week starts on Sunday" Margin="0,12,0,0" />
+            </StackPanel>
+        </Border>
+
+        <Border Style="{StaticResource Panel}" Margin="0,0,0,12">
+            <StackPanel>
+                <TextBlock Text="NOTIFICATIONS" Style="{StaticResource SectionLabel}" Margin="0,0,0,10" />
+                <CheckBox x:Name="SoundBox" Content="Play a sound" />
+                <Grid Margin="0,12,0,0" IsEnabled="{Binding IsChecked, ElementName=SoundBox}">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Text="Sound" VerticalAlignment="Center" />
+                    <ComboBox x:Name="SoundCombo" Grid.Column="1" Width="200" MaxDropDownHeight="420"
+                              AutomationProperties.Name="Notification sound" SelectionChanged="SoundCombo_SelectionChanged" />
+                    <Button Grid.Column="2" Content="&#xE768;" Style="{StaticResource IconButton}" Margin="6,0,0,0"
+                            Width="36" Height="36" Click="Preview_Click"
+                            ToolTip="Play this sound" AutomationProperties.Name="Play this sound" />
+                </Grid>
+                <Grid Margin="0,8,0,0" IsEnabled="{Binding IsChecked, ElementName=SoundBox}">
+                    <TextBlock Style="{StaticResource HelperText}" VerticalAlignment="Center"
+                               Text="Or use your own sound (.wav file)." />
+                    <Button Content="Choose file…" Style="{StaticResource SecondaryButton}" HorizontalAlignment="Right" Click="ChooseSound_Click" />
+                </Grid>
+                <Button Content="Send a test notification" Style="{StaticResource SecondaryButton}" HorizontalAlignment="Left" Click="Test_Click" Margin="0,14,0,0" />
+            </StackPanel>
+        </Border>
+
+        <Border Style="{StaticResource Panel}" Margin="0,0,0,12">
+            <StackPanel>
+                <TextBlock Text="BACKGROUND" Style="{StaticResource SectionLabel}" Margin="0,0,0,10" />
+                <CheckBox x:Name="StartupBox" Content="Start with Windows" />
+                <CheckBox x:Name="TrayBox" Content="Keep running in the tray when the window is closed" Margin="0,8,0,0" />
+                <TextBlock Style="{StaticResource HelperText}" Margin="0,8,0,0"
+                           Text="Notifications are only sent while Nudge Reminders is running." />
+            </StackPanel>
+        </Border>
+
+        <Border Style="{StaticResource Panel}" Margin="0,0,0,12">
+            <StackPanel>
+                <TextBlock Text="DATA" Style="{StaticResource SectionLabel}" Margin="0,0,0,10" />
+                <TextBlock x:Name="DataPath" Style="{StaticResource HelperText}" />
+                <Button Content="Open data folder" Style="{StaticResource SecondaryButton}" HorizontalAlignment="Left" Click="OpenData_Click" Margin="0,10,0,0" />
+            </StackPanel>
+        </Border>
+
+        <Border Style="{StaticResource Panel}" Margin="0,0,0,22">
+            <StackPanel>
+                <TextBlock Text="UPDATES" Style="{StaticResource SectionLabel}" Margin="0,0,0,10" />
+                <CheckBox x:Name="UpdatesBox" Content="Check for updates (at start and once a day)" />
+                <TextBlock Style="{StaticResource HelperText}" Margin="0,8,0,0" TextWrapping="Wrap"
+                           Text="New versions come from the project's GitHub page. Nothing is installed until you click Update Now." />
+            </StackPanel>
+        </Border>
+        <Grid>
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                <Button Content="Cancel" IsCancel="True" Style="{StaticResource SecondaryButton}" Margin="0,0,8,0" MinWidth="96" />
+                <Button Content="Save" IsDefault="True" Click="Save_Click" Style="{StaticResource PrimaryButton}" MinWidth="96" />
+            </StackPanel>
+        </Grid>
+    </StackPanel>
+</Window>
