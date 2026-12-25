@@ -55,7 +55,7 @@
         <CommandBinding Command="{x:Static local:MainWindow.SearchCommand}" Executed="SearchCommand_Executed" />
     </Window.CommandBindings>
 
-    <Border x:Name="RootBorder">
+    <Border x:Name="RootBorder" BorderBrush="{DynamicResource WindowBorderBrush}">
         <Grid>
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="264" />

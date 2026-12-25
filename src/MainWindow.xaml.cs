@@ -52,6 +52,7 @@ namespace Reminders
             _loading = false;
 
             StateChanged += (_, _) => UpdateMaximized();
+            UpdateMaximized();
             S.Changed += () => Dispatcher.Invoke(RefreshAll);
             RefreshAll();
             ViewsBox.SelectedIndex = 0;
@@ -464,12 +465,17 @@ namespace Reminders
             WindowState = WindowState == WindowState.Maximized ? WindowState.Normal : WindowState.Maximized;
         private void Close_Click(object sender, RoutedEventArgs e) => Close();
 
+        private static readonly bool IsWindows11 = Environment.OSVersion.Version.Build >= 22000;
+
         private void UpdateMaximized()
         {
             // A maximised custom-chrome window extends past the screen edges by the resize border
             bool max = WindowState == WindowState.Maximized;
             var t = SystemParameters.WindowResizeBorderThickness;
             RootBorder.Padding = max ? new Thickness(t.Left + 4, t.Top + 4, t.Right + 4, t.Bottom + 4) : new Thickness(0);
+            // Windows 10 draws no edge round a custom-chrome window (Windows 11 does), so it would
+            // blend into what is behind it; a 1 px border matches the frame of the dialogs.
+            RootBorder.BorderThickness = max || IsWindows11 ? new Thickness(0) : new Thickness(1);
             MaxButton.Content = max ? "\uE923" : "\uE922";
             MaxButton.ToolTip = max ? "Restore" : "Maximize";
             System.Windows.Automation.AutomationProperties.SetName(MaxButton, max ? "Restore" : "Maximize");

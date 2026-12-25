@@ -6,6 +6,8 @@
     <SolidColorBrush x:Key="WindowBgBrush" Color="#0E1116" />
     <SolidColorBrush x:Key="SidebarBgBrush" Color="#141820" />
     <SolidColorBrush x:Key="SidebarBorderBrush" Color="#232933" />
+    <!-- Outer edge of the main window on Windows 10, matching the frame Windows draws round dialogs -->
+    <SolidColorBrush x:Key="WindowBorderBrush" Color="#3A414D" />
     <SolidColorBrush x:Key="CardBgBrush" Color="#171C24" />
     <SolidColorBrush x:Key="CardBorderBrush" Color="#252C37" />
     <SolidColorBrush x:Key="CardHoverBgBrush" Color="#1B212B" />
