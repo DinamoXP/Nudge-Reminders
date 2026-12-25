@@ -254,13 +254,14 @@ namespace Reminders
         private void ExportList_Click(object sender, RoutedEventArgs e)
         {
             var item = MenuList(sender);
-            if (item?.ListId != null) ExportList(item.ListId);
+            if (item?.ListId != null) ExportList(item.ListId, this);
         }
 
-        private void Import_Click(object sender, RoutedEventArgs e)
+        /// <summary>Imports .ics files (Settings > General > Data).</summary>
+        public void Import(Window owner)
         {
             var dlg = new OpenFileDialog { Filter = "iCalendar files (*.ics)|*.ics|All files|*.*", Multiselect = true, Title = "Import reminders" };
-            if (dlg.ShowDialog(this) != true) return;
+            if (dlg.ShowDialog(owner) != true) return;
             int total = 0;
             foreach (var file in dlg.FileNames)
             {
@@ -280,24 +281,19 @@ namespace Reminders
                 }
                 catch (Exception ex)
                 {
-                    MessageBox.Show(this, $"Could not import {Path.GetFileName(file)}:\n{ex.Message}", "Import", MessageBoxButton.OK, MessageBoxImage.Error);
+                    MessageBox.Show(owner, $"Could not import {Path.GetFileName(file)}:\n{ex.Message}", "Import", MessageBoxButton.OK, MessageBoxImage.Error);
                 }
             }
             S.Save();
-            MessageBox.Show(this, $"Imported {total} reminder(s).", "Import");
+            MessageBox.Show(owner, $"Imported {total} reminder(s).", "Import");
         }
 
-        private void Export_Click(object sender, RoutedEventArgs e)
-        {
-            if (_current.Kind == "list" && _current.ListId != null) ExportList(_current.ListId);
-            else ExportList(null);
-        }
-
-        private void ExportList(string? listId)
+        /// <summary>Exports one list, or everything when listId is null, to an .ics file.</summary>
+        public void ExportList(string? listId, Window owner)
         {
             var name = listId == null ? "All reminders" : S.ListName(listId);
             var dlg = new SaveFileDialog { Filter = "iCalendar file (*.ics)|*.ics", FileName = MakeFileName(name) + ".ics", Title = "Export reminders" };
-            if (dlg.ShowDialog(this) != true) return;
+            if (dlg.ShowDialog(owner) != true) return;
             var items = S.Reminders.Where(r => listId == null || r.ListId == listId);
             File.WriteAllText(dlg.FileName, Ics.Export(name, items), new UTF8Encoding(false));
         }

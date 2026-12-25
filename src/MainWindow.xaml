@@ -94,12 +94,6 @@
                                 <Button Style="{StaticResource IconButton}" Content="&#xE946;" Click="About_Click" Margin="2,0,0,0"
                                         ToolTip="About Nudge Reminders" AutomationProperties.Name="About" />
                             </StackPanel>
-                            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
-                                <Button Style="{StaticResource IconButton}" Content="&#xE8B5;" Click="Import_Click"
-                                        ToolTip="Import reminders from an .ics file" AutomationProperties.Name="Import" />
-                                <Button Style="{StaticResource IconButton}" Content="&#xEDE1;" Click="Export_Click" Margin="2,0,0,0"
-                                        ToolTip="Export the selected list to an .ics file" AutomationProperties.Name="Export" />
-                            </StackPanel>
                         </Grid>
                     </StackPanel>
 

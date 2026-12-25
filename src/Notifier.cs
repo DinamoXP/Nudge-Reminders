@@ -35,14 +35,16 @@ namespace Reminders
                 .ToList();
             if (due.Count == 0) return;
 
+            bool windows = _store.Settings.Channels.Windows;
             foreach (var r in due)
             {
-                Show(r, sound: false);
+                if (windows) Show(r, sound: false);
+                Channels.SendInBackground(r, _store);   // email, webhook, Telegram (whichever are on)
                 r.Shown = true;
             }
             _store.Save();
             // One sound for the batch, even when several reminders are due together.
-            PlaySound(_store.Settings, test: false);
+            if (windows) PlaySound(_store.Settings, test: false);
         }
 
         /// <summary>Shows the toast. With sound, also plays the chosen sound (used by the test button).</summary>

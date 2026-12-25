@@ -68,9 +68,14 @@ and put it in place of your old exe (same folder, same file name).
   a notification at that time
 - **Repeats** every N minutes, hours, days, weeks (pick the weekdays), months
   or years, ending never, on a date or after N times. Completing a repeating
-  reminder sets up the next one
+  reminder sets up the next one. Monthly repeats keep their day: on the 30th
+  or 31st, shorter months use their last day, then it goes back
 - **Notifications** in Windows' notification center, with **Mark as
   completed** and **Snooze 10 min** buttons
+- **More ways to be notified**, on their own or together with Windows:
+  **email**, a **text message** through your carrier's email-to-text address,
+  a **webhook** (Discord, Slack, Home Assistant and others) or **Telegram**.
+  Passwords and tokens are stored encrypted
 - **10 notification sounds** made for the app (Chime, Bell, Ding-dong,
   Marimba, Pop, Glass, Pulse, Harp, Breeze, Alert), Windows' own sound, or
   any `.wav` file of yours. The sound stays quiet while Windows hides
@@ -101,30 +106,33 @@ and put it in place of your old exe (same folder, same file name).
 
 ## Settings
 
-Open with the **Settings** button at the bottom of the sidebar. Defaults are
-shown in bold.
+Open with the **Settings** button at the bottom of the sidebar. Settings has
+five pages. Defaults are shown in bold.
 
-| Setting | Options |
-|---------|---------|
-| Theme | **Use Windows setting** / Light / Dark |
-| Week starts on Sunday | On / **Off** |
-| Play a sound | **On** / Off |
-| Sound | Windows default / **Chime** / Bell / Ding-dong / Marimba / Pop / Glass / Pulse / Harp / Breeze / Alert / your own `.wav` (**Choose file...**); ▷ plays it |
-| Send a test notification | Shows a notification with the sound on screen, before you save |
-| Start with Windows | On / **Off** (starts in the tray) |
-| Keep running in the tray when the window is closed | **On** / Off |
-| Open data folder | Opens the folder with your reminders |
-| Check for updates | **On** / Off (at start and once a day) |
+| Page | Settings |
+|------|----------|
+| General | Theme (**Use Windows setting** / Light / Dark), week starts on Sunday, start with Windows (**off**), keep running in the tray (**on**), check for updates (**on**), open the data folder, **Import** and **Export** `.ics` files (one list or everything) |
+| Notifications | Notify me by: **Windows notification**, email or text, webhook, Telegram (any combination). Sound for Windows notifications: Windows default / **Chime** / 9 more / your own `.wav`. **Send a test notification** tries every channel that is ticked |
+| Email & text | Send to an email address or a phone number on Verizon, T-Mobile, Google Fi, US Cellular or another carrier's email-to-text address. Send from your own email account (Gmail, Yahoo, iCloud or any server on port 587, with an app password) |
+| Webhook | The address reminders are POSTed to as JSON |
+| Telegram | Your bot's token and the chat ID (**Find** fills it in after you message the bot) |
+
+Every channel page has **Send a test**. Carrier email-to-text is going away:
+AT&T stopped it in June 2025 and Verizon ends it by March 2027, so for texts
+to your phone Telegram is the more reliable choice.
 
 ## Your Data
 
 Everything is stored on your PC in `%APPDATA%\Nudge Reminders\data.json`
 (reminders, lists and settings), with a `log.txt` for errors. Nothing is sent
-anywhere. The only time the app goes online is the update check, which asks
-GitHub for the latest release of this project.
+anywhere except where you send it: the update check asks GitHub for the
+latest release of this project, and reminders go to the email, webhook or
+Telegram chat you set up (only if you turn them on). Passwords, tokens and the
+webhook address are encrypted for your Windows account, so on another PC they
+have to be entered again.
 
-To move to another PC, copy that folder, or use **Export** (the arrow
-buttons at the bottom of the sidebar) and **Import** with an `.ics` file.
+To move to another PC, copy that folder, or use **Export** and **Import**
+(Settings > General) with an `.ics` file.
 
 ## Building from Source
 

@@ -188,12 +188,17 @@ namespace Reminders
 
     public static class Logger
     {
+        private static readonly object Lock = new();   // channels log from background threads
+
         public static void Write(string message)
         {
             try
             {
-                Directory.CreateDirectory(Store.DataDir);
-                File.AppendAllText(Path.Combine(Store.DataDir, "log.txt"), $"{DateTime.Now:yyyy-MM-dd HH:mm:ss} {message}{Environment.NewLine}");
+                lock (Lock)
+                {
+                    Directory.CreateDirectory(Store.DataDir);
+                    File.AppendAllText(Path.Combine(Store.DataDir, "log.txt"), $"{DateTime.Now:yyyy-MM-dd HH:mm:ss} {message}{Environment.NewLine}");
+                }
             }
             catch { }
         }

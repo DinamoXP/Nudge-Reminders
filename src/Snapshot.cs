@@ -32,6 +32,13 @@ namespace Reminders
                 await ShowAndShoot(edit, Path.Combine(dir, $"edit-{theme}.png"));
 
                 await ShowAndShoot(new PreferencesWindow(), Path.Combine(dir, $"settings-{theme}.png"));
+                string[] pages = { "general", "notifications", "email", "webhook", "telegram" };
+                for (int i = 1; i < pages.Length; i++)
+                {
+                    var prefs = new PreferencesWindow();
+                    prefs.ShowPage(i);
+                    await ShowAndShoot(prefs, Path.Combine(dir, $"settings-{pages[i]}-{theme}.png"));
+                }
                 await ShowAndShoot(new AboutWindow(), Path.Combine(dir, $"about-{theme}.png"));
             }
             App.Current.Quit();

@@ -147,6 +147,40 @@ namespace Reminders
         public bool ShowCompleted { get; set; } = false;
         public string Theme { get; set; } = "System";   // System | Light | Dark
         public bool CheckForUpdates { get; set; } = true;
+        /// <summary>Where reminders are delivered besides (or instead of) Windows notifications.</summary>
+        public ChannelSettings Channels { get; set; } = new();
+    }
+
+    /// <summary>
+    /// Notification channels. Passwords, tokens and the webhook address are stored
+    /// encrypted for the current Windows user (see Secret); everything else is plain.
+    /// </summary>
+    public class ChannelSettings
+    {
+        public bool Windows { get; set; } = true;
+
+        public bool Email { get; set; }
+        /// <summary>"email", a carrier key from Channels.Targets, or "custom".</summary>
+        public string EmailTarget { get; set; } = "email";
+        /// <summary>Email address, phone number (carriers) or full gateway address (custom).</summary>
+        public string EmailTo { get; set; } = "";
+        public string SmtpPreset { get; set; } = "gmail";
+        public string SmtpHost { get; set; } = "smtp.gmail.com";
+        public int SmtpPort { get; set; } = 587;
+        public bool SmtpSsl { get; set; } = true;
+        public string SmtpUser { get; set; } = "";
+        public string SmtpPassword { get; set; } = "";   // encrypted
+
+        public bool Webhook { get; set; }
+        public string WebhookUrl { get; set; } = "";     // encrypted
+
+        public bool Telegram { get; set; }
+        public string TelegramToken { get; set; } = "";  // encrypted
+        public string TelegramChatId { get; set; } = "";
+
+        [JsonIgnore] public bool AnyExtra => Email || Webhook || Telegram;
+
+        public ChannelSettings Clone() => (ChannelSettings)MemberwiseClone();
     }
 
     public class StoreData
