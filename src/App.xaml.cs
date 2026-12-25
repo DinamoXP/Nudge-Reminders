@@ -151,10 +151,10 @@ namespace Reminders
                     break;
                 case "snooze":
                     var r = Store.Find(id);
-                    if (r != null)
+                    if (r != null && !r.Completed)
                     {
-                        r.Date = DateTime.Now.AddMinutes(10);
-                        r.HasTime = true;
+                        // Only the notification moves; the reminder's own date (and its repeat) stays.
+                        r.SnoozedUntil = DateTime.Now.AddMinutes(10);
                         r.Shown = false;
                         Store.AddOrUpdate(r);
                     }

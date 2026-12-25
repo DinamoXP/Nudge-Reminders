@@ -78,6 +78,21 @@ namespace Reminders
             EveryPanel.Visibility = repeating ? Visibility.Visible : Visibility.Collapsed;
             DaysPanel.Visibility = rt == RepeatType.Week ? Visibility.Visible : Visibility.Collapsed;
             EndsPanel.Visibility = repeating ? Visibility.Visible : Visibility.Collapsed;
+
+            // Say what happens in months that don't have the picked day
+            int day = (DatePick.SelectedDate ?? DateTime.Today).Day;
+            string? hint = rt == RepeatType.Month && day > 28
+                ? $"Months without a {day}{(day == 31 ? "st" : "th")} use their last day (for example Feb 28), then it goes back to the {day}{(day == 31 ? "st" : "th")}."
+                : rt == RepeatType.Year && DatePick.SelectedDate is { Month: 2, Day: 29 }
+                ? "In years without Feb 29 it comes on Feb 28."
+                : null;
+            MonthHint.Text = hint ?? "";
+            MonthHint.Visibility = hint != null && hasDate ? Visibility.Visible : Visibility.Collapsed;
+        }
+
+        private void DatePick_Changed(object? sender, SelectionChangedEventArgs e)
+        {
+            if (IsInitialized) UpdateEnabled();
         }
 
         private void DateCheck_Click(object sender, RoutedEventArgs e)
@@ -186,6 +201,10 @@ namespace Reminders
 
             // A changed or future time means the notification should fire (again)
             bool timeChanged = date != _r.Date || hasTime != _r.HasTime;
+            // A new or rescheduled repeating reminder that starts in the past begins at its next
+            // occurrence (a bill on the 9th, added on the 25th, is next due on the 9th of next month).
+            // An unchanged overdue one is left alone, so a missed occurrence still shows as overdue.
+            bool scheduleChanged = _isNew || timeChanged || rt != _r.RepeatType || freq != _r.RepeatFrequency;
             _r.Title = title;
             _r.Description = DescriptionBox.Text.Trim();
             _r.ListId = ListBox.SelectedValue as string ?? ReminderList.DefaultId;
@@ -198,6 +217,13 @@ namespace Reminders
             _r.RepeatDays = rt == RepeatType.Week ? days : RepeatDays.None;
             _r.RepeatUntil = until;
             _r.RepeatTimes = times;
+            _r.RepeatMonthDay = rt is RepeatType.Month or RepeatType.Year && date.HasValue ? date.Value.Day : 0;
+            if (scheduleChanged && Recurrence.MoveToUpcoming(_r, DateTime.Now, App.Store.Settings.WeekStartsSunday))
+            {
+                timeChanged = true;
+                _r.Shown = false;
+            }
+            if (timeChanged) _r.SnoozedUntil = null;
 
             if (timeChanged) Notifier.Remove(_r.Id);
             App.Store.AddOrUpdate(_r);

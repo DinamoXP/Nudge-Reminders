@@ -31,7 +31,7 @@ namespace Reminders
         {
             var now = DateTime.Now;
             var due = _store.Reminders
-                .Where(r => !r.Completed && !r.Shown && r.HasTime && r.Date.HasValue && r.Date.Value <= now)
+                .Where(r => !r.Completed && !r.Shown && r.NotifyAt is DateTime at && at <= now)
                 .ToList();
             if (due.Count == 0) return;
 

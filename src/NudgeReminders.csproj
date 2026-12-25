@@ -11,7 +11,7 @@
     <RootNamespace>Reminders</RootNamespace>
     <AssemblyName>NudgeReminders</AssemblyName>
     <ApplicationIcon>Assets\app.ico</ApplicationIcon>
-    <Version>1.0.0</Version>
+    <Version>1.0.1</Version>
     <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
     <!-- English only: leave out the runtime's translated resource folders -->
     <SatelliteResourceLanguages>en</SatelliteResourceLanguages>

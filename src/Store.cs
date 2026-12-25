@@ -71,6 +71,9 @@ namespace Reminders
                 Lists.Insert(0, new ReminderList { Id = ReminderList.DefaultId, Name = "Reminders" });
             foreach (var r in Reminders.Where(r => !Lists.Any(l => l.Id == r.ListId)))
                 r.ListId = ReminderList.DefaultId;
+            // Saved before 1.0.1: remember the day of the month monthly/yearly repeats were set on
+            foreach (var r in Reminders.Where(r => r.RepeatType is RepeatType.Month or RepeatType.Year && r.RepeatMonthDay == 0 && r.Date.HasValue))
+                r.RepeatMonthDay = r.Date!.Value.Day;
             for (int i = 0; i < Lists.Count; i++)
                 if (string.IsNullOrEmpty(Lists[i].Color)) Lists[i].Color = ReminderList.Palette[i % ReminderList.Palette.Length];
         }
@@ -101,6 +104,16 @@ namespace Reminders
 
         public void AddOrUpdate(Reminder r)
         {
+            // An edit made while this reminder notified (or was completed or snoozed from
+            // its toast) must not undo that: keep the stored state unless the time changed.
+            var stored = Find(r.Id);
+            if (stored != null && !ReferenceEquals(stored, r) && stored.Date == r.Date && stored.HasTime == r.HasTime)
+            {
+                r.Shown = stored.Shown;
+                r.SnoozedUntil = stored.SnoozedUntil;
+                r.Completed = stored.Completed;
+                r.CompletedAt = stored.CompletedAt;
+            }
             r.Updated = DateTime.Now;
             var i = Reminders.FindIndex(x => x.Id == r.Id);
             if (i >= 0) Reminders[i] = r; else Reminders.Add(r);
@@ -142,6 +155,7 @@ namespace Reminders
                         copy.Completed = false;
                         copy.CompletedAt = null;
                         copy.Shown = false;
+                        copy.SnoozedUntil = null;
                         copy.Created = DateTime.Now;
                         Reminders.Add(copy);
                     }

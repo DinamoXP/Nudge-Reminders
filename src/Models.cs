@@ -27,12 +27,24 @@ namespace Reminders
         public bool HasTime { get; set; }
 
         public bool Shown { get; set; }
+        /// <summary>Snooze: notify again at this time. Date stays as it is, so a repeating reminder keeps its time.</summary>
+        public DateTime? SnoozedUntil { get; set; }
+
+        /// <summary>When the next notification is due: the snooze time if snoozed, else the reminder's time.</summary>
+        [JsonIgnore]
+        public DateTime? NotifyAt => SnoozedUntil ?? (HasTime ? Date : null);
         public bool Completed { get; set; }
         public bool Important { get; set; }
 
         public RepeatType RepeatType { get; set; } = RepeatType.Disabled;
         public int RepeatFrequency { get; set; } = 1;
         public RepeatDays RepeatDays { get; set; } = RepeatDays.None;
+        /// <summary>
+        /// Monthly and yearly repeats: the day of the month that was picked (1..31). A month
+        /// without that day uses its last day, and the next month goes back to it
+        /// (30 Jan, 28 Feb, 30 Mar). 0 = take the day from Date (data from before 1.0.1).
+        /// </summary>
+        public int RepeatMonthDay { get; set; }
         /// <summary>Last date the reminder may repeat on. Null = forever.</summary>
         public DateTime? RepeatUntil { get; set; }
         /// <summary>Occurrences left, -1 = unlimited (same as the original).</summary>

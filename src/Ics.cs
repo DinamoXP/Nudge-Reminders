@@ -17,7 +17,7 @@ namespace Reminders
 
             Line("BEGIN:VCALENDAR");
             Line("VERSION:2.0");
-            Line("PRODID:-//Reminders for Windows//EN");
+            Line($"PRODID:-//{AppInfo.Author}//{AppInfo.Name}//EN");
             Line("X-WR-CALNAME:" + Escape(calendarName));
             foreach (var r in reminders)
             {
@@ -158,6 +158,7 @@ namespace Reminders
                 else r.CompletedAt = DateTime.Now;
             }
             if (p.TryGetValue("RRULE", out var rr)) ApplyRRule(r, rr.value);
+            if (r.RepeatType is RepeatType.Month or RepeatType.Year && r.Date.HasValue) r.RepeatMonthDay = r.Date.Value.Day;
             if (p.TryGetValue("CREATED", out var cr) && TryParseDate(cr.param, cr.value, out var cd, out _)) r.Created = cd;
             return r;
         }
@@ -269,15 +270,16 @@ namespace Reminders
 
         private static string Fold(string line)
         {
-            // Fold at 74 UTF-8 bytes; keep it simple by folding on characters.
+            // Fold at 74 UTF-8 bytes, between whole code points: splitting the two halves
+            // of an emoji (a surrogate pair) would turn it into garbage in the file.
             if (Encoding.UTF8.GetByteCount(line) <= 75) return line;
             var sb = new StringBuilder();
             int count = 0;
-            foreach (var ch in line)
+            foreach (var rune in line.EnumerateRunes())
             {
-                int bytes = Encoding.UTF8.GetByteCount(ch.ToString());
+                int bytes = rune.Utf8SequenceLength;
                 if (count + bytes > 74) { sb.Append("\r\n "); count = 1; }
-                sb.Append(ch);
+                sb.Append(rune.ToString());
                 count += bytes;
             }
             return sb.ToString();

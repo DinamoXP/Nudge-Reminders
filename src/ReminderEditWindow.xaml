@@ -36,7 +36,7 @@
                         <ColumnDefinition Width="*" />
                     </Grid.ColumnDefinitions>
                     <CheckBox x:Name="DateCheck" Content="Date" VerticalAlignment="Center" Click="DateCheck_Click" />
-                    <DatePicker x:Name="DatePick" Grid.Column="1" AutomationProperties.Name="Date" />
+                    <DatePicker x:Name="DatePick" Grid.Column="1" SelectedDateChanged="DatePick_Changed" AutomationProperties.Name="Date" />
                 </Grid>
                 <Grid Margin="0,10,0,0">
                     <Grid.ColumnDefinitions>
@@ -77,6 +77,9 @@
                 </Grid>
 
                 <UniformGrid x:Name="DaysPanel" Rows="1" Margin="0,12,0,0" />
+
+                <TextBlock x:Name="MonthHint" Visibility="Collapsed" Margin="0,10,0,0" FontSize="12" TextWrapping="Wrap"
+                           Foreground="{DynamicResource TextSecondaryBrush}" />
 
                 <StackPanel x:Name="EndsPanel" Margin="0,14,0,0">
                     <TextBlock Text="Ends" Style="{StaticResource FieldLabel}" />

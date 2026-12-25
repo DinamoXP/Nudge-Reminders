@@ -56,9 +56,15 @@ namespace Reminders
             RefreshAll();
             ViewsBox.SelectedIndex = 0;
 
-            // Re-evaluate "past due" colouring and Today/Tomorrow labels every minute
+            // Re-evaluate "past due" colouring and Today/Tomorrow labels every minute,
+            // and the sidebar counts too when the day changes (date-only reminders turn overdue at midnight)
+            var day = DateTime.Today;
             var t = new System.Windows.Threading.DispatcherTimer { Interval = TimeSpan.FromMinutes(1) };
-            t.Tick += (_, _) => RefreshItems();
+            t.Tick += (_, _) =>
+            {
+                if (DateTime.Today != day) { day = DateTime.Today; RefreshAll(); }
+                else RefreshItems();
+            };
             t.Start();
         }
 
