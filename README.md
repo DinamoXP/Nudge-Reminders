@@ -17,7 +17,7 @@ notification. Light and dark themes, a tray icon, and .ics import and export.
 **[Download the latest version](https://github.com/DinamoXP/Nudge-Reminders/releases/latest/download/Nudge.Reminders.exe)** (Windows 10/11, 64-bit) and see
 [Install](#install).
 
-![Nudge Reminders main window: reminders grouped by Overdue and Today, with lists in the sidebar](images/main.png?v=19f3cfa3)
+![Nudge Reminders main window: reminders grouped by Overdue and Today, with lists in the sidebar](images/main.png?v=ee1cc879)
 
 ## Install
 
@@ -53,11 +53,11 @@ and put it in place of your old exe (same folder, same file name).
 
 | Edit a reminder | Settings |
 |:---:|:---:|
-| ![Edit window with title, notes, list, date, reminder time and a weekly repeat on weekdays](images/edit.png?v=5e25d32a) | ![Settings window with theme, notification sound, background, data and update options](images/settings.png?v=bbbce08f) |
+| ![Edit window with title, notes, list, date, reminder time and a weekly repeat on weekdays](images/edit.png?v=578ccf20) | ![Settings window, Notifications page: notify by Windows notification, email or text, webhook or Telegram, and the sound](images/settings.png?v=5b8fa4ee) |
 
 | Light theme | About |
 |:---:|:---:|
-| ![Main window in the light theme](images/main_light.png?v=1a77d901) | ![About window with version, update check, links and credits](images/about.png?v=4f1f10e5) |
+| ![Main window in the light theme](images/main_light.png?v=5726e486) | ![About window with version, update check, links and credits](images/about.png?v=65bdef32) |
 
 ## Features
 
